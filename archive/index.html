@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Наша история</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+  <!-- Фон: фото из images/bg.jpg (см. style.css) + живые солнечные блики -->
+  <div class="bg" aria-hidden="true">
+    <span class="sun s1"></span><span class="sun s2"></span><span class="sun s3"></span>
+  </div>
+
+  <!-- Экран входа. Пароль задаётся в data.js (SITE.password) -->
+  <section id="gate" class="gate">
+    <form id="gateForm" class="glass gate-card" autocomplete="off">
+      <h1 class="hand" id="gateTitle">Наша история</h1>
+      <p class="gate-text">Это место только для нас двоих. Введи пароль.</p>
+      <label class="sr-only" for="gatePass">Пароль</label>
+      <input id="gatePass" type="password" placeholder="Пароль" autocomplete="off" enterkeyhint="go">
+      <p id="gateHint" class="gate-hint" hidden></p>
+      <p id="gateError" class="gate-error" role="alert" hidden>Не тот пароль, попробуй ещё раз.</p>
+      <button class="btn" type="submit">Войти</button>
+    </form>
+  </section>
+
+  <!-- Сам сайт. Показывается после входа. Всё содержимое берётся из data.js -->
+  <div id="site" hidden>
+    <header class="hero">
+      <p class="eyebrow" id="heroEyebrow"></p>
+      <h1 class="hand hero-title" id="heroTitle"></h1>
+      <p class="hero-sub" id="heroSub"></p>
+    </header>
+
+    <nav class="nav glass" aria-label="Разделы">
+      <a href="#people">Мы</a>
+      <a href="#timeline">Наши моменты</a>
+      <a href="#photos">Фото</a>
+    </nav>
+
+    <main>
+      <section id="people" class="section">
+        <h2 class="hand section-title">Мы</h2>
+        <div id="peopleGrid" class="people-grid"></div>
+      </section>
+
+      <section id="timeline" class="section">
+        <h2 class="hand section-title">Наши моменты</h2>
+        <ol id="timelineList" class="timeline"></ol>
+      </section>
+
+      <section id="photos" class="section">
+        <h2 class="hand section-title">Фото и коллажи</h2>
+        <div id="photoGrid" class="photo-grid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="hand" id="footerText"></p>
+    </footer>
+  </div>
+
+  <button id="musicBtn" class="music glass" type="button" hidden>♪ Включить музыку</button>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <img id="lightboxImg" alt="">
+    <p id="lightboxCap"></p>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
