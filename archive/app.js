@@ -340,36 +340,48 @@
   }
 
   /* ---------- Музыкальный уголок ---------- */
+  // На время песни приглушаем фоновую «шкатулку», чтобы мелодии не накладывались
+  function duckMusic(on) {
+    if (ac && master && !muted) master.gain.value = on ? 0 : 0.9;
+  }
   function renderMusic() {
     $("musicIntro").textContent = MUSIC.intro || "";
     $("musicIntro").hidden = !MUSIC.intro;
     var list = $("trackList");
     list.innerHTML = "";
-    if (MUSIC.tracks && MUSIC.tracks.length) {
-      MUSIC.tracks.forEach(function (t) {
-        var row = h("div", "track glass reveal");
-        row.appendChild(h("div", "track-icon", "♪"));
-        var txt = h("div", "track-text");
-        txt.appendChild(h("p", "track-title", t.title));
-        if (t.artist) txt.appendChild(h("p", "track-artist", t.artist));
-        row.appendChild(txt);
-        if (t.owner) row.appendChild(h("span", "track-owner", t.owner));
-        if (t.url) {
-          var a = h("a", "listen", "Слушать");
-          a.href = t.url; a.target = "_blank"; a.rel = "noopener noreferrer";
-          row.appendChild(a);
-        }
-        list.appendChild(row);
-      });
-      return;
-    }
-    // Макеты, пока нет песен
-    [["Её песня", "Здесь будет песня Лины"], ["Моя песня", "Здесь будет песня Назара"], ["Наша песня", "А здесь та, что станет нашей"]].forEach(function (ph) {
+    var have = {};
+    (MUSIC.tracks || []).forEach(function (t) {
+      if (t.owner) have[t.owner] = true;
+      var row = h("div", "track glass reveal" + (t.src ? " has-audio" : ""));
+      row.appendChild(h("div", "track-icon", "♪"));
+      var txt = h("div", "track-text");
+      txt.appendChild(h("p", "track-title", t.title));
+      if (t.artist) txt.appendChild(h("p", "track-artist", t.artist));
+      row.appendChild(txt);
+      if (t.owner) row.appendChild(h("span", "track-owner", t.owner));
+      if (t.url) {
+        var a = h("a", "listen", "Слушать");
+        a.href = t.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+        row.appendChild(a);
+      }
+      if (t.src) {                                   // песня-файл: встроенный плеер
+        var au = h("audio");
+        au.controls = true; au.preload = "none"; au.src = t.src;
+        au.addEventListener("play", function () { duckMusic(true); });
+        au.addEventListener("pause", function () { duckMusic(false); });
+        au.addEventListener("ended", function () { duckMusic(false); });
+        row.appendChild(au);
+      }
+      list.appendChild(row);
+    });
+    // Макеты для тех, чьей песни ещё нет
+    [["Лина", "Её песня", "Здесь будет песня Лины"], ["Назар", "Моя песня", "Здесь будет песня Назара"], ["Наша", "Наша песня", "А здесь та, что станет нашей"]].forEach(function (ph) {
+      if (have[ph[0]]) return;
       var row = h("div", "track placeholder glass reveal");
       row.appendChild(h("div", "track-icon", "♪"));
       var txt = h("div", "track-text");
-      txt.appendChild(h("p", "track-title", ph[0]));
-      txt.appendChild(h("p", "track-artist", ph[1]));
+      txt.appendChild(h("p", "track-title", ph[1]));
+      txt.appendChild(h("p", "track-artist", ph[2]));
       row.appendChild(txt);
       list.appendChild(row);
     });
