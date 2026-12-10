@@ -243,7 +243,7 @@ var LIKES = [
 var MUSIC = {
   intro: "Песни, которые мы любим, и те, которые когда-нибудь станут нашими.",
   tracks: [
-    { title: "Песня Назара", artist: "", owner: "Назар", src: "audio/nazar-song.m4a" },
+    { title: "Сталкер", artist: "SCALLY MILANO", owner: "Назар", src: "audio/nazar-song.m4a" },
     // { title: "Название", artist: "Исполнитель", owner: "Лина", url: "" },
   ]
 };
