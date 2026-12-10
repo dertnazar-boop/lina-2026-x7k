@@ -278,6 +278,103 @@
     });
   }
 
+
+  /* ---------- Мы вместе: счётчик ---------- */
+  var midnightTimer = null;
+  function pluralDays(n) {
+    var a = Math.abs(n) % 100, b = a % 10;
+    if (a > 10 && a < 20) return "дней";
+    if (b === 1) return "день";
+    if (b > 1 && b < 5) return "дня";
+    return "дней";
+  }
+  // Сколько календарных суток прошло с даты старта (по местной полуночи); null если даты нет или она неверная
+  function daysSince(str) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || "");
+    if (!m) return null;
+    var now = new Date();
+    var a = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var b = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    return Math.round((a - b) / 86400000);
+  }
+  function renderTogether() {
+    var box = $("togetherBox");
+    box.innerHTML = "";
+    $("togetherTitle").textContent = TOGETHER.title || "Мы вместе";
+    var d = daysSince(TOGETHER.startDate);
+    if (d === null || d < 0) {                       // счётчик «спит»
+      box.className = "together glass reveal in sleeping";
+      box.appendChild(h("div", "together-num", "· · ·"));
+      box.appendChild(h("p", "together-label", "Скоро"));
+      box.appendChild(h("p", "together-note", TOGETHER.sleepingText));
+    } else {
+      box.className = "together glass reveal in";
+      var n = d + (TOGETHER.firstDayIsOne ? 1 : 0);
+      box.appendChild(h("div", "together-num", String(n)));
+      box.appendChild(h("p", "together-label", d === 0 && !TOGETHER.firstDayIsOne ? TOGETHER.firstDayText : pluralDays(n) + " вместе"));
+      if (TOGETHER.note) box.appendChild(h("p", "together-note", TOGETHER.note));
+    }
+    // перерисовать сразу после ближайшей полуночи
+    if (midnightTimer) clearTimeout(midnightTimer);
+    var now = new Date();
+    var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 2);
+    midnightTimer = setTimeout(renderTogether, Math.max(1000, next - now));
+  }
+
+  /* ---------- Что нравится друг в друге ---------- */
+  function renderLikes() {
+    var grid = $("likesGrid");
+    grid.innerHTML = "";
+    LIKES.forEach(function (L) {
+      var card = h("article", "likes glass reveal");
+      card.appendChild(h("h3", "hand", L.title));
+      if (L.items && L.items.length) {
+        var ul = h("ul");
+        L.items.forEach(function (t) { ul.appendChild(h("li", null, t)); });
+        card.appendChild(ul);
+      } else {
+        card.appendChild(h("p", "empty", L.empty || "Пока пусто."));
+      }
+      grid.appendChild(card);
+    });
+  }
+
+  /* ---------- Музыкальный уголок ---------- */
+  function renderMusic() {
+    $("musicIntro").textContent = MUSIC.intro || "";
+    $("musicIntro").hidden = !MUSIC.intro;
+    var list = $("trackList");
+    list.innerHTML = "";
+    if (MUSIC.tracks && MUSIC.tracks.length) {
+      MUSIC.tracks.forEach(function (t) {
+        var row = h("div", "track glass reveal");
+        row.appendChild(h("div", "track-icon", "♪"));
+        var txt = h("div", "track-text");
+        txt.appendChild(h("p", "track-title", t.title));
+        if (t.artist) txt.appendChild(h("p", "track-artist", t.artist));
+        row.appendChild(txt);
+        if (t.owner) row.appendChild(h("span", "track-owner", t.owner));
+        if (t.url) {
+          var a = h("a", "listen", "Слушать");
+          a.href = t.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+          row.appendChild(a);
+        }
+        list.appendChild(row);
+      });
+      return;
+    }
+    // Макеты, пока нет песен
+    [["Её песня", "Здесь будет песня Лины"], ["Моя песня", "Здесь будет песня Назара"], ["Наша песня", "А здесь та, что станет нашей"]].forEach(function (ph) {
+      var row = h("div", "track placeholder glass reveal");
+      row.appendChild(h("div", "track-icon", "♪"));
+      var txt = h("div", "track-text");
+      txt.appendChild(h("p", "track-title", ph[0]));
+      txt.appendChild(h("p", "track-artist", ph[1]));
+      row.appendChild(txt);
+      list.appendChild(row);
+    });
+  }
+
   /* ---------- Просмотр фото ---------- */
   function openLightbox(p) {
     $("lightboxImg").src = p.src;
@@ -305,7 +402,10 @@
   function render() {
     renderHero();
     renderPeople();
+    renderTogether();
     renderTimeline();
+    renderLikes();
+    renderMusic();
     renderPhotos();
     setupReveal();
   }

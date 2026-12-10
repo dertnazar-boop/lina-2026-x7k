@@ -43,12 +43,20 @@
     </header>
 
     <nav class="nav glass" aria-label="Разделы">
+      <a href="#together">Вместе</a>
       <a href="#people">Мы</a>
-      <a href="#timeline">Наши моменты</a>
+      <a href="#timeline">Моменты</a>
+      <a href="#likes">Нравится</a>
+      <a href="#music">Музыка</a>
       <a href="#photos">Фото</a>
     </nav>
 
     <main>
+      <section id="together" class="section">
+        <h2 class="hand section-title" id="togetherTitle">Мы вместе</h2>
+        <div id="togetherBox" class="together glass reveal"></div>
+      </section>
+
       <section id="people" class="section">
         <h2 class="hand section-title">Мы</h2>
         <div id="peopleGrid" class="people-grid"></div>
@@ -57,6 +65,17 @@
       <section id="timeline" class="section">
         <h2 class="hand section-title">Наши моменты</h2>
         <ol id="timelineList" class="timeline"></ol>
+      </section>
+
+      <section id="likes" class="section">
+        <h2 class="hand section-title">Что нам нравится друг в друге</h2>
+        <div id="likesGrid" class="likes-grid"></div>
+      </section>
+
+      <section id="music" class="section">
+        <h2 class="hand section-title">Наш музыкальный уголок</h2>
+        <p id="musicIntro" class="music-intro"></p>
+        <div id="trackList" class="tracks"></div>
       </section>
 
       <section id="photos" class="section">

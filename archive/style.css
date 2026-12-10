@@ -199,6 +199,7 @@ body:not(.locked) .gate { display: none; }
   display: flex;
   gap: 0.3rem;
   justify-content: center;
+  justify-content: safe center;
   padding: 0.4rem;
   margin: 1rem auto 0;
   width: fit-content;
@@ -226,6 +227,7 @@ body:not(.locked) .gate { display: none; }
   color: var(--emerald-deep);
   margin: 0 0 1.2rem;
   padding: 0.1em 0.7em 0.18em;
+  max-width: 100%;
   background: var(--glass);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
@@ -289,6 +291,36 @@ body:not(.locked) .gate { display: none; }
 .photo.placeholder .ph-icon { font-size: 2rem; display: block; }
 .photo.placeholder .ph-text { font-family: var(--font-hand); font-weight: 700; font-size: 1.4rem; line-height: 1.1; }
 .photo.placeholder small { display: block; margin-top: 0.3rem; font-size: 0.8rem; color: var(--ink-soft); }
+
+/* ---------- Мы вместе (счётчик) ---------- */
+.together { padding: 1.6rem 1.2rem; text-align: center; }
+.together-num { font-family: var(--font-hand); font-weight: 700; font-size: clamp(4.5rem, 24vw, 7.5rem); line-height: 0.95; color: var(--emerald-deep); }
+.together-label { font-family: var(--font-hand); font-weight: 700; font-size: 1.9rem; color: var(--coral); margin: 0.2rem 0 0; line-height: 1.1; }
+.together-note { margin: 0.7rem 0 0; color: var(--ink-soft); font-style: italic; font-size: 0.95rem; }
+.together.sleeping .together-num { font-size: clamp(3rem, 16vw, 4.5rem); color: var(--ink-soft); opacity: 0.55; }
+
+/* ---------- Что нравится друг в друге ---------- */
+.likes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.2rem; }
+.likes { padding: 1.4rem; min-width: 0; }
+.likes h3 { font-size: 1.9rem; color: var(--emerald-deep); margin-bottom: 0.7rem; }
+.likes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.likes li { position: relative; padding-left: 1.5rem; }
+.likes li::before { content: "♥"; position: absolute; left: 0; top: 0; color: var(--coral); }
+.likes .empty { margin: 0; color: var(--ink-soft); font-style: italic; }
+
+/* ---------- Музыкальный уголок ---------- */
+.music-intro { margin: 0 0 1rem; display: inline-block; max-width: 100%; padding: 0.4rem 1rem; border-radius: 16px; background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--ink); }
+.tracks { display: flex; flex-direction: column; gap: 0.7rem; }
+.track { display: flex; align-items: center; gap: 0.9rem; padding: 0.8rem 1rem; min-width: 0; }
+.track-icon { flex: none; width: 2.8rem; height: 2.8rem; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; color: #fff; background: linear-gradient(135deg, var(--amber), var(--coral)); }
+.track-text { flex: 1 1 auto; min-width: 0; }
+.track-title { font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+.track-artist { margin: 0; font-size: 0.88rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+.track-owner { flex: none; font-family: var(--font-hand); font-weight: 700; font-size: 1.2rem; color: var(--emerald-deep); }
+.track a.listen { flex: none; font-size: 0.85rem; font-weight: 600; color: #fff; background: var(--emerald); border-radius: 999px; padding: 0.35rem 0.8rem; text-decoration: none; }
+.track.placeholder { border: 2px dashed color-mix(in srgb, var(--emerald) 45%, transparent); box-shadow: none; }
+.track.placeholder .track-icon { opacity: 0.6; }
+.track.placeholder .track-title { font-family: var(--font-hand); font-weight: 700; font-size: 1.35rem; color: var(--emerald-deep); }
 
 .music {
   position: fixed;
