@@ -240,8 +240,8 @@ body:not(.locked) .gate { display: none; }
 .person-head { display: flex; align-items: center; gap: 1rem; }
 .avatar {
   flex: none;
-  width: 4.6rem;
-  height: 4.6rem;
+  width: 5.6rem;
+  height: 5.6rem;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -254,7 +254,7 @@ body:not(.locked) .gate { display: none; }
   border: 3px solid rgba(255, 255, 255, 0.85);
 }
 .person:nth-child(even) .avatar { background: linear-gradient(135deg, var(--emerald), var(--honey)); }
-.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 .person-name { font-size: 2.2rem; color: var(--emerald-deep); }
 .person-role { margin: 0; color: var(--coral); font-weight: 600; font-size: 0.95rem; }
 .person-about { margin: 0; }
