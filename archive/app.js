@@ -12,6 +12,83 @@
     return n;
   }
 
+
+  /* ---------- Сезоны ---------- */
+  var SKEY = "archive_season";
+  var layers = [], activeLayer = 1, seasonSetting = "auto";
+  var cmap = { emerald: "primary", "emerald-deep": "primaryDeep", amber: "amber", coral: "coral",
+    glass: "glass", "glass-strong": "glassStrong", "veil-top": "veilTop", "veil-mid": "veilMid",
+    "veil-bottom": "veilBottom", sun1: "sun1", sun2: "sun2", sun3: "sun3" };
+
+  function autoSeason() {
+    var m = new Date().getMonth();           // 0 = январь
+    if (m >= 2 && m <= 4) return "spring";
+    if (m >= 5 && m <= 7) return "summer";
+    if (m >= 8 && m <= 10) return "autumn";
+    return "winter";
+  }
+  function resolveSeason(setting) {
+    if (setting === "auto") return autoSeason();
+    return SEASONS[setting] ? setting : "summer";
+  }
+  function readSeasonSetting() {
+    var v = null;
+    if (SEASON_REMEMBER) { try { v = localStorage.getItem(SKEY); } catch (e) {} }
+    if (v === "auto" || (v && SEASONS[v])) return v;
+    return (typeof ACTIVE_SEASON === "string" && ACTIVE_SEASON) || "auto";
+  }
+
+  function applySeason(key, instant) {
+    var sc = SEASONS[key]; if (!sc) return;
+    var root = document.documentElement;
+    if (instant) root.classList.add("no-anim");
+    Object.keys(cmap).forEach(function (cssName) { root.style.setProperty("--" + cssName, sc.colors[cmap[cssName]]); });
+    var prev = layers[activeLayer], next = layers[1 - activeLayer];
+    // картинка + запасной градиент: если картинки нет, виден градиент
+    next.style.background = 'url("' + sc.image + '") center / cover no-repeat, ' + sc.fallback;
+    next.classList.add("on");
+    prev.classList.remove("on");
+    activeLayer = 1 - activeLayer;
+    document.body.setAttribute("data-season", key);
+    $("seasonMood").textContent = sc.name + ". " + sc.mood;
+    if (instant) { void root.offsetWidth; root.classList.remove("no-anim"); }
+  }
+
+  function updateChips() {
+    var bar = $("seasonBar");
+    Array.prototype.forEach.call(bar.querySelectorAll(".chip"), function (c) {
+      c.setAttribute("aria-pressed", c.getAttribute("data-season") === seasonSetting ? "true" : "false");
+    });
+  }
+
+  function setupSeasons() {
+    layers = [$("bgA"), $("bgB")];
+    seasonSetting = readSeasonSetting();
+    applySeason(resolveSeason(seasonSetting), true);
+    var bar = $("seasonBar");
+    if (SEASON_SWITCHER) {
+      bar.hidden = false;
+      [["auto", "Авто"], ["spring", "Весна"], ["summer", "Лето"], ["autumn", "Осень"], ["winter", "Зима"]].forEach(function (it) {
+        if (it[0] !== "auto" && !SEASONS[it[0]]) return;
+        var b = h("button", "chip", it[1]);
+        b.type = "button";
+        b.setAttribute("data-season", it[0]);
+        b.addEventListener("click", function () {
+          seasonSetting = it[0];
+          if (SEASON_REMEMBER) { try { localStorage.setItem(SKEY, seasonSetting); } catch (e) {} }
+          applySeason(resolveSeason(seasonSetting), false);
+          updateChips();
+        });
+        bar.appendChild(b);
+      });
+      updateChips();
+    }
+    // подгружаем остальные картинки заранее, чтобы переключение было плавным
+    setTimeout(function () {
+      Object.keys(SEASONS).forEach(function (k) { var im = new Image(); im.src = SEASONS[k].image; });
+    }, 1500);
+  }
+
   /* ---------- Вход по паролю ---------- */
   function store() { return SITE.remember === "forever" ? window.localStorage : window.sessionStorage; }
   function isUnlocked() { try { return store().getItem(KEY) === "1"; } catch (e) { return false; } }
@@ -235,6 +312,7 @@
 
   /* ---------- Запуск ---------- */
   document.addEventListener("DOMContentLoaded", function () {
+    setupSeasons();
     setupGate();
     $("lightbox").addEventListener("click", closeLightbox);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });

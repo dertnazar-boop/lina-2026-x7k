@@ -109,3 +109,78 @@ var TIMELINE = [
 var PHOTOS = [
   // { src: "images/first.jpg", caption: "Наше первое фото", wide: false },
 ];
+
+/* ============================================================
+   СЕЗОНЫ (атмосфера сайта)
+   ============================================================ */
+
+/* Какой сезон показывать по умолчанию:
+   "spring" весна, "summer" лето, "autumn" осень, "winter" зима,
+   "auto" сам выбирает по месяцу (зима: дек-фев, весна: мар-май, лето: июн-авг, осень: сен-ноя).
+   Если на странице уже кто-то выбрал сезон кнопками, его выбор запоминается в браузере
+   и важнее этой настройки (чтобы сбросить, нажми «Авто»). */
+var ACTIVE_SEASON = "auto";
+
+var SEASON_SWITCHER = true;   // показывать кнопки выбора сезона? (true/false)
+var SEASON_REMEMBER = true;   // запоминать выбор сезона в браузере? (true/false)
+
+/* Для каждого сезона:
+   image     картинка фона. ЧТОБЫ ЗАМЕНИТЬ: положи файл в images/ и впиши путь, например "images/winter.jpg"
+             (можно и внешнюю ссылку https://...). Если картинки нет или нет интернета, покажется fallback.
+   fallback  запасной градиент
+   mood      подпись под кнопками
+   colors    primary и primaryDeep: главный цвет кнопок и заголовков (deep темнее, для текста)
+             amber и coral: тёплые акценты
+             glass и glassStrong: подложка карточек (чем выше последнее число, тем плотнее и читаемее)
+             veilTop, veilMid, veilBottom: мягкая вуаль поверх фото
+             sun1, sun2, sun3: цвета световых бликов */
+var SEASONS = {
+  spring: {
+    name: "Весна",
+    mood: "Всё только начинается, и в воздухе пахнет цветущей вишней.",
+    image: "images/spring.jpg",
+    fallback: "linear-gradient(160deg, #ffe3ec 0%, #dcecff 55%, #c3e6cf 100%)",
+    colors: {
+      primary: "#c2436f", primaryDeep: "#8a2a4f", amber: "#e9963f", coral: "#e8604f",
+      glass: "rgba(255, 249, 251, 0.68)", glassStrong: "rgba(255, 249, 251, 0.84)",
+      veilTop: "rgba(255, 232, 240, 0.30)", veilMid: "rgba(255, 232, 240, 0.08)", veilBottom: "rgba(60, 120, 190, 0.14)",
+      sun1: "#ffd0e0", sun2: "#bfe0ff", sun3: "#fff0b3"
+    }
+  },
+  summer: {
+    name: "Лето",
+    mood: "Тёплая листва, солнечные блики и длинные вечера.",
+    image: "images/summer.jpg",
+    fallback: "linear-gradient(160deg, #fbeab4 0%, #cfe8b8 38%, #86c3a2 72%, #4f9e86 100%)",
+    colors: {
+      primary: "#1f7a5c", primaryDeep: "#145a43", amber: "#e8a33d", coral: "#f06a5b",
+      glass: "rgba(255, 251, 240, 0.64)", glassStrong: "rgba(255, 251, 240, 0.82)",
+      veilTop: "rgba(255, 244, 214, 0.35)", veilMid: "rgba(255, 244, 214, 0.10)", veilBottom: "rgba(40, 90, 60, 0.18)",
+      sun1: "#ffe9a6", sun2: "#ffc9a0", sun3: "#d6f5c0"
+    }
+  },
+  autumn: {
+    name: "Осень",
+    mood: "Янтарные листья, мягкий свет и тёплый чай.",
+    image: "images/autumn.jpg",
+    fallback: "linear-gradient(160deg, #ffe0b0 0%, #f6b46a 45%, #d9782f 80%, #9fd3c4 100%)",
+    colors: {
+      primary: "#b4561a", primaryDeep: "#7d3509", amber: "#d98a1c", coral: "#b83a1c",
+      glass: "rgba(255, 247, 234, 0.72)", glassStrong: "rgba(255, 247, 234, 0.86)",
+      veilTop: "rgba(255, 236, 205, 0.30)", veilMid: "rgba(255, 236, 205, 0.08)", veilBottom: "rgba(120, 50, 10, 0.16)",
+      sun1: "#ffd58a", sun2: "#ffb27a", sun3: "#ffe6a8"
+    }
+  },
+  winter: {
+    name: "Зима",
+    mood: "Тихий снежный вечер и фонари, которые светят только для нас.",
+    image: "images/winter.jpg",
+    fallback: "linear-gradient(170deg, #6f5fd0 0%, #9b8be0 45%, #d9a8d8 80%, #f3c9a8 100%)",
+    colors: {
+      primary: "#4a45b0", primaryDeep: "#2c2880", amber: "#d9921c", coral: "#c8447a",
+      glass: "rgba(251, 249, 255, 0.74)", glassStrong: "rgba(251, 249, 255, 0.88)",
+      veilTop: "rgba(230, 224, 255, 0.22)", veilMid: "rgba(230, 224, 255, 0.06)", veilBottom: "rgba(255, 190, 160, 0.14)",
+      sun1: "#cfc4ff", sun2: "#ffc9d9", sun3: "#ffe2a8"
+    }
+  }
+};

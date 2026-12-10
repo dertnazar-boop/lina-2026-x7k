@@ -14,6 +14,7 @@
 
   <!-- Фон: фото из images/bg.jpg (см. style.css) + живые солнечные блики -->
   <div class="bg" aria-hidden="true">
+    <div class="bg-layer" id="bgA"></div><div class="bg-layer" id="bgB"></div>
     <span class="sun s1"></span><span class="sun s2"></span><span class="sun s3"></span>
   </div>
 
@@ -36,6 +37,9 @@
       <p class="eyebrow" id="heroEyebrow"></p>
       <h1 class="hand hero-title" id="heroTitle"></h1>
       <p class="hero-sub" id="heroSub"></p>
+      <!-- Переключатель сезонов: кнопки создаются в app.js, настройки в data.js -->
+      <div class="seasons" id="seasonBar" role="group" aria-label="Сезон" hidden></div>
+      <p class="season-mood" id="seasonMood"></p>
     </header>
 
     <nav class="nav glass" aria-label="Разделы">

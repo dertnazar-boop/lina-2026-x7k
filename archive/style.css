@@ -1,3 +1,18 @@
+/* Цвета сезона меняются плавно: для этого переменные объявлены как <color> (@property).
+   Значения по сезонам лежат в data.js (SEASONS), здесь только запасные. */
+@property --emerald { syntax: "<color>"; inherits: true; initial-value: #1f7a5c; }
+@property --emerald-deep { syntax: "<color>"; inherits: true; initial-value: #145a43; }
+@property --amber { syntax: "<color>"; inherits: true; initial-value: #e8a33d; }
+@property --coral { syntax: "<color>"; inherits: true; initial-value: #f06a5b; }
+@property --glass { syntax: "<color>"; inherits: true; initial-value: rgba(255, 251, 240, 0.62); }
+@property --glass-strong { syntax: "<color>"; inherits: true; initial-value: rgba(255, 251, 240, 0.8); }
+@property --veil-top { syntax: "<color>"; inherits: true; initial-value: rgba(255, 244, 214, 0.35); }
+@property --veil-mid { syntax: "<color>"; inherits: true; initial-value: rgba(255, 244, 214, 0.1); }
+@property --veil-bottom { syntax: "<color>"; inherits: true; initial-value: rgba(40, 90, 60, 0.18); }
+@property --sun1 { syntax: "<color>"; inherits: true; initial-value: #ffe9a6; }
+@property --sun2 { syntax: "<color>"; inherits: true; initial-value: #ffc9a0; }
+@property --sun3 { syntax: "<color>"; inherits: true; initial-value: #d6f5c0; }
+
 /* ============================================================
    Стиль: тёплый, светлый, живой. Все цвета и шрифты вверху в :root,
    чтобы их было легко менять.
@@ -17,7 +32,9 @@
   --font-hand: "Caveat", "Segoe Script", cursive;
   --font-text: "Lora", Georgia, "Times New Roman", serif;
   --radius: 22px;
+  transition: --emerald 1.4s ease, --emerald-deep 1.4s ease, --amber 1.4s ease, --coral 1.4s ease, --glass 1.4s ease, --glass-strong 1.4s ease, --veil-top 1.4s ease, --veil-mid 1.4s ease, --veil-bottom 1.4s ease, --sun1 1.4s ease, --sun2 1.4s ease, --sun3 1.4s ease;
 }
+:root.no-anim { transition: none; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
@@ -50,12 +67,16 @@ body {
     linear-gradient(160deg, #fbeab4 0%, #cfe8b8 38%, #86c3a2 72%, #4f9e86 100%);
   overflow: hidden;
 }
+/* Два слоя фона для плавной смены сезона (картинки ставит app.js из data.js) */
+.bg-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
+.bg-layer.on { opacity: 1; }
+:root.no-anim .bg-layer { transition: none; }
 /* Лёгкая светлая вуаль поверх фото, чтобы оно было приглушённым и тёплым */
 .bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(255, 244, 214, 0.35), rgba(255, 244, 214, 0.1) 40%, rgba(40, 90, 60, 0.18));
+  background: linear-gradient(180deg, var(--veil-top), var(--veil-mid) 40%, var(--veil-bottom));
 }
 /* Живые солнечные блики */
 .sun {
@@ -65,9 +86,9 @@ body {
   opacity: 0.55;
   animation: drift 22s ease-in-out infinite alternate;
 }
-.sun.s1 { width: 46vmax; height: 46vmax; left: -12vmax; top: -14vmax; background: radial-gradient(circle, #ffe9a6, transparent 65%); }
-.sun.s2 { width: 38vmax; height: 38vmax; right: -10vmax; top: 22vh; background: radial-gradient(circle, #ffc9a0, transparent 65%); animation-duration: 28s; }
-.sun.s3 { width: 34vmax; height: 34vmax; left: 20vw; bottom: -16vmax; background: radial-gradient(circle, #d6f5c0, transparent 65%); animation-duration: 25s; }
+.sun.s1 { width: 46vmax; height: 46vmax; left: -12vmax; top: -14vmax; background: radial-gradient(circle, var(--sun1), transparent 65%); }
+.sun.s2 { width: 38vmax; height: 38vmax; right: -10vmax; top: 22vh; background: radial-gradient(circle, var(--sun2), transparent 65%); animation-duration: 28s; }
+.sun.s3 { width: 34vmax; height: 34vmax; left: 20vw; bottom: -16vmax; background: radial-gradient(circle, var(--sun3), transparent 65%); animation-duration: 25s; }
 @keyframes drift { to { transform: translate(6vmax, 5vmax) scale(1.12); } }
 
 /* ---------- Общие компоненты ---------- */
@@ -85,12 +106,12 @@ body {
   font-size: 1.5rem;
   line-height: 1;
   color: #fff;
-  background: linear-gradient(180deg, #2a9873, var(--emerald));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--emerald) 78%, white), var(--emerald));
   border: 0;
   border-radius: 999px;
   padding: 0.7rem 1.8rem 0.8rem;
   cursor: pointer;
-  box-shadow: 0 8px 22px -8px rgba(20, 90, 67, 0.7);
+  box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--emerald-deep) 75%, transparent);
   transition: transform 0.15s ease;
 }
 .btn:hover { transform: translateY(-2px); }
@@ -124,7 +145,7 @@ body:not(.locked) .gate { display: none; }
   text-align: center;
   padding: 0.8rem 1rem;
   border-radius: 14px;
-  border: 1px solid rgba(31, 122, 92, 0.35);
+  border: 1px solid color-mix(in srgb, var(--emerald) 35%, transparent);
   background: rgba(255, 255, 255, 0.85);
   color: var(--ink);
 }
@@ -151,6 +172,25 @@ body:not(.locked) .gate { display: none; }
 .eyebrow { margin: 0 0 0.4rem; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.8rem; color: var(--emerald-deep); }
 .hero-title { font-size: clamp(3.4rem, 14vw, 6rem); color: var(--emerald-deep); text-wrap: balance; }
 .hero-sub { margin: 0.8rem auto 0; max-width: 32rem; color: var(--ink); text-wrap: balance; }
+
+/* Переключатель сезонов */
+.seasons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-top: 1.1rem; }
+.chip {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1;
+  padding: 0.35rem 0.95rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--emerald) 45%, transparent);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--emerald-deep);
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.chip:hover { background: rgba(255, 255, 255, 0.85); }
+.chip[aria-pressed="true"] { background: var(--emerald); color: #fff; border-color: transparent; }
+.season-mood { margin: 0.7rem 0 0; font-style: italic; font-size: 0.95rem; color: var(--ink-soft); min-height: 1.5em; }
 
 .nav {
   position: sticky;
@@ -179,7 +219,20 @@ body:not(.locked) .gate { display: none; }
 .nav a:hover { background: rgba(246, 198, 103, 0.5); }
 
 .section { padding: 3rem 0 0.5rem; }
-.section-title { font-size: clamp(2.4rem, 8vw, 3.2rem); color: var(--emerald-deep); margin-bottom: 1.2rem; text-shadow: 0 2px 14px rgba(255, 245, 210, 0.9); }
+/* Заголовки разделов лежат на мягкой подложке, чтобы читались на любом фоне */
+.section-title, .footer p {
+  display: inline-block;
+  font-size: clamp(2.2rem, 8vw, 3rem);
+  color: var(--emerald-deep);
+  margin: 0 0 1.2rem;
+  padding: 0.1em 0.7em 0.18em;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
 
 /* ---------- Карточки людей ---------- */
 .people-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.2rem; }
@@ -200,7 +253,7 @@ body:not(.locked) .gate { display: none; }
   overflow: hidden;
   border: 3px solid rgba(255, 255, 255, 0.85);
 }
-.person:nth-child(even) .avatar { background: linear-gradient(135deg, #2a9873, var(--honey)); }
+.person:nth-child(even) .avatar { background: linear-gradient(135deg, var(--emerald), var(--honey)); }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .person-name { font-size: 2.2rem; color: var(--emerald-deep); }
 .person-role { margin: 0; color: var(--coral); font-weight: 600; font-size: 0.95rem; }
@@ -236,7 +289,7 @@ body:not(.locked) .gate { display: none; }
 .music {
   position: fixed;
   z-index: 15;
-  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
   right: max(12px, env(safe-area-inset-right, 0px));
   font: 600 0.85rem/1 var(--font-text);
   color: var(--emerald-deep);
@@ -250,7 +303,7 @@ body:not(.locked) .gate { display: none; }
 .lightbox p { margin: 0; color: #fff; text-align: center; }
 
 .footer { text-align: center; padding: 3rem 0 1rem; }
-.footer p { font-size: 2.2rem; color: var(--emerald-deep); text-shadow: 0 2px 14px rgba(255, 245, 210, 0.9); }
+.footer p { margin: 0; }
 
 /* ---------- Появление при прокрутке ---------- */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease, transform 0.8s ease; }
@@ -270,5 +323,6 @@ body:not(.locked) .gate { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .sun, .gate-card { animation: none; }
+  .bg-layer { transition: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
