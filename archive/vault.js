@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var V = "mxipdmdt";                       // версия для сброса кеша (подставляет tools/build.js)
+  var V = "mxipls51";                       // версия для сброса кеша (подставляет tools/build.js)
   var KEYSTORE = "archive_key";          // ключ живёт в sessionStorage до закрытия вкладки
   var $ = function (id) { return document.getElementById(id); };
   var enc = new TextEncoder(), dec = new TextDecoder();
