@@ -2,7 +2,6 @@
 (function () {
   "use strict";
 
-  var KEY = "archive_unlocked";
   var $ = function (id) { return document.getElementById(id); };
 
   function h(tag, cls, text) {
@@ -89,12 +88,9 @@
     }, 1500);
   }
 
-  /* ---------- Вход по паролю ---------- */
-  function store() { return SITE.remember === "forever" ? window.localStorage : window.sessionStorage; }
-  function isUnlocked() { try { return store().getItem(KEY) === "1"; } catch (e) { return false; } }
-  function remember() { try { store().setItem(KEY, "1"); } catch (e) {} }
-  function norm(s) { return String(s || "").trim().toLowerCase(); }
-
+  /* ---------- Вход ----------
+     Пароль проверяет vault.js: он расшифровывает данные и только потом загружает этот файл.
+     Здесь остаётся показ сайта. */
   function unlock() {
     document.body.classList.remove("locked");
     setupMusic();
@@ -103,28 +99,6 @@
     render();
     window.scrollTo(0, 0);
   }
-
-  function setupGate() {
-    $("gateTitle").textContent = SITE.title;
-    if (SITE.passwordHint) { $("gateHint").textContent = SITE.passwordHint; $("gateHint").hidden = false; }
-    $("gateForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (norm($("gatePass").value) === norm(SITE.password)) {
-        remember();
-        startMusic();      // вход по паролю это нажатие, поэтому звук разрешён
-        unlock();
-        updateMusicBtn();
-      } else {
-        $("gateError").hidden = false;
-        var card = $("gateForm");
-        card.classList.remove("shake");
-        void card.offsetWidth;
-        card.classList.add("shake");
-        $("gatePass").select();
-      }
-    });
-  }
-
 
   /* ---------- Музыка: мягкая «музыкальная шкатулка», играет сама (WebAudio), без файлов ----------
      Браузеры разрешают звук только после нажатия, поэтому музыка стартует
@@ -163,7 +137,8 @@
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
-      ac = new AC();
+      ac = window.__ac || new AC();   // vault.js создаёт его в момент нажатия «Войти»
+      if (ac.resume) ac.resume();
       master = ac.createGain();
       master.gain.value = 0.9;
       master.connect(ac.destination);
@@ -422,12 +397,15 @@
     setupReveal();
   }
 
-  /* ---------- Запуск ---------- */
-  document.addEventListener("DOMContentLoaded", function () {
+  /* ---------- Запуск ----------
+     Вызывается из vault.js после успешного ввода пароля. opts.music = true,
+     если вход был по нажатию (тогда браузер разрешает звук). */
+  window.ArchiveStart = function (opts) {
     setupSeasons();
-    setupGate();
     $("lightbox").addEventListener("click", closeLightbox);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
-    if (isUnlocked()) unlock();
-  });
+    if (opts && opts.music) startMusic();
+    unlock();
+    updateMusicBtn();
+  };
 })();

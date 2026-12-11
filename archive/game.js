@@ -3,6 +3,7 @@
   "use strict";
 
   var $ = function (id) { return document.getElementById(id); };
+  function onReady(fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else fn(); }
   function h(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -378,7 +379,8 @@
     bk.target = Math.min(Math.max(e.clientX - rect.left, bk.w / 2), W - bk.w / 2);
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
+  // файл подгружается уже после входа, поэтому страница готова: запускаем сразу
+  onReady(function () {
     modal = $("gameModal"); stage = $("gameStage"); canvas = $("gameCanvas"); overlay = $("gameOverlay");
     if (!modal || !stage || !canvas) return;
     ctx = canvas.getContext("2d");

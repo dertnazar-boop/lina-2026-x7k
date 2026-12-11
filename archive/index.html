@@ -8,30 +8,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=mxio7rt4">
 </head>
 <body class="locked">
 
-  <!-- Фон: фото из images/bg.jpg (см. style.css) + живые солнечные блики -->
+  <!-- Фон: картинку сезона ставит app.js после входа + живые солнечные блики -->
   <div class="bg" aria-hidden="true">
     <div class="bg-layer" id="bgA"></div><div class="bg-layer" id="bgB"></div>
     <span class="sun s1"></span><span class="sun s2"></span><span class="sun s3"></span>
   </div>
 
-  <!-- Экран входа. Пароль задаётся в data.js (SITE.password) -->
+  <!-- Экран входа. Пароль не хранится на сайте: им шифруются данные (см. vault.js) -->
   <section id="gate" class="gate">
     <form id="gateForm" class="glass gate-card" autocomplete="off">
       <h1 class="hand" id="gateTitle">Наша история</h1>
       <p class="gate-text">Это место только для нас двоих. Введи пароль.</p>
       <label class="sr-only" for="gatePass">Пароль</label>
       <input id="gatePass" type="password" placeholder="Пароль" autocomplete="off" enterkeyhint="go">
-      <p id="gateHint" class="gate-hint" hidden></p>
       <p id="gateError" class="gate-error" role="alert" hidden>Не тот пароль, попробуй ещё раз.</p>
       <button class="btn" type="submit">Войти</button>
     </form>
   </section>
 
-  <!-- Сам сайт. Показывается после входа. Всё содержимое берётся из data.js -->
+  <!-- Сам сайт. Показывается после входа. Всё содержимое берётся из зашифрованного data.js -->
   <div id="site" hidden>
     <header class="hero">
       <p class="eyebrow" id="heroEyebrow"></p>
@@ -156,9 +155,7 @@
     <p id="lightboxCap"></p>
   </div>
 
-  <script src="data.js?v=9"></script>
-  <script src="app.js?v=9"></script>
-  <script src="game.js?v=9"></script>
-  <script src="puzzle.js?v=9"></script>
+  <!-- Дальше vault.js сам подгрузит data (расшифрованный), app.js, game.js и puzzle.js -->
+  <script src="vault.js?v=mxio7rt4"></script>
 </body>
 </html>

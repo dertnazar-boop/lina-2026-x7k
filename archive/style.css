@@ -63,7 +63,6 @@ body {
   inset: 0;
   z-index: -2;
   background:
-    url("images/bg.jpg") center / cover no-repeat,
     linear-gradient(160deg, #fbeab4 0%, #cfe8b8 38%, #86c3a2 72%, #4f9e86 100%);
   overflow: hidden;
 }

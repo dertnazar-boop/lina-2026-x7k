@@ -3,6 +3,7 @@
   "use strict";
 
   var $ = function (id) { return document.getElementById(id); };
+  function onReady(fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else fn(); }
   function h(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -279,7 +280,8 @@
   }
 
   /* ---------- Запуск ---------- */
-  document.addEventListener("DOMContentLoaded", function () {
+  // файл подгружается уже после входа, поэтому страница готова: запускаем сразу
+  onReady(function () {
     modal = $("pzModal"); stage = $("pzStage"); board = $("pzBoard"); ghost = $("pzGhost"); overlay = $("pzOverlay"); win = $("pzWin");
     if (!modal || !stage) return;
     $("pzPromoTitle").textContent = CFG.title || "Пазлы";
