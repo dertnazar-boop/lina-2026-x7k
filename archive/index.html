@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body class="locked">
 
@@ -81,13 +81,22 @@
 
       <section id="games" class="section">
         <h2 class="hand section-title">Игры</h2>
-        <div class="game-promo glass reveal">
-          <div class="game-promo-text">
-            <h3 class="hand" id="gamePromoTitle"></h3>
-            <p id="gamePromoText"></p>
-            <p class="game-record" id="gamePromoRecord"></p>
+        <div class="games-list">
+          <div class="game-promo glass reveal">
+            <div class="game-promo-text">
+              <h3 class="hand" id="gamePromoTitle"></h3>
+              <p id="gamePromoText"></p>
+              <p class="game-record" id="gamePromoRecord"></p>
+            </div>
+            <button class="btn" id="gameOpen" type="button">Играть</button>
           </div>
-          <button class="btn" id="gameOpen" type="button">Играть</button>
+          <div class="game-promo glass reveal">
+            <div class="game-promo-text">
+              <h3 class="hand" id="pzPromoTitle"></h3>
+              <p id="pzPromoText"></p>
+            </div>
+            <button class="btn" id="pzOpen" type="button">Собирать</button>
+          </div>
         </div>
       </section>
 
@@ -120,13 +129,36 @@
     </div>
   </div>
 
+  <!-- Окно пазлов (логика в puzzle.js, картинки и размеры в data.js) -->
+  <div id="pzModal" class="game-modal" hidden role="dialog" aria-modal="true" aria-label="Пазлы">
+    <div class="game-card glass">
+      <button id="pzClose" class="game-close" type="button" aria-label="Закрыть пазл">×</button>
+      <div class="game-hud">
+        <span id="pzProgress">Собрано: 0/0</span>
+        <span id="pzTime">Время: 00:00</span>
+        <span id="pzBest">Рекорд: —</span>
+      </div>
+      <div class="game-stage pz-stage" id="pzStage">
+        <div class="pz-board" id="pzBoard"><img id="pzGhost" alt=""></div>
+        <div class="pz-win" id="pzWin" hidden></div>
+        <div class="game-overlay" id="pzOverlay"></div>
+      </div>
+      <div class="pz-tools">
+        <button class="chip" id="pzHint" type="button" aria-pressed="false">Подсказка</button>
+        <button class="chip" id="pzShuffle" type="button">Перемешать</button>
+        <button class="chip" id="pzMenu" type="button">Выбор пазла</button>
+      </div>
+    </div>
+  </div>
+
   <div id="lightbox" class="lightbox" hidden>
     <img id="lightboxImg" alt="">
     <p id="lightboxCap"></p>
   </div>
 
-  <script src="data.js?v=7"></script>
-  <script src="app.js?v=7"></script>
-  <script src="game.js?v=7"></script>
+  <script src="data.js?v=8"></script>
+  <script src="app.js?v=8"></script>
+  <script src="game.js?v=8"></script>
+  <script src="puzzle.js?v=8"></script>
 </body>
 </html>
