@@ -364,3 +364,76 @@ body:not(.locked) .gate { display: none; }
   .bg-layer { transition: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ============================================================
+   Игра «Поймай сердечки»
+   ============================================================ */
+.game-promo { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; padding: 1.4rem; flex-wrap: wrap; }
+.game-promo-text { flex: 1 1 14rem; min-width: 0; }
+.game-promo h3 { font-size: 2rem; color: var(--emerald-deep); margin-bottom: 0.3rem; }
+.game-promo p { margin: 0; }
+.game-record { margin-top: 0.4rem !important; color: var(--coral); font-weight: 600; }
+
+html.game-open { overflow: hidden; }
+.game-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: max(10px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+  background: rgba(20, 22, 40, 0.5);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  overscroll-behavior: contain;
+}
+.game-card { position: relative; width: min(28rem, 100%); padding: 0.7rem; display: flex; flex-direction: column; gap: 0.6rem; background: var(--glass-strong); box-shadow: 0 0 50px -8px color-mix(in srgb, var(--emerald) 55%, transparent), var(--shadow); }
+.game-close { position: absolute; top: -0.9rem; right: -0.4rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--glass-line); background: var(--glass-strong); color: var(--emerald-deep); font-size: 1.6rem; line-height: 1; cursor: pointer; box-shadow: var(--shadow); z-index: 2; }
+.game-close:hover { background: #fff; }
+.game-hud { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; padding: 0.1rem 0.4rem; font-size: 0.86rem; font-weight: 600; color: var(--emerald-deep); }
+.game-hud span { white-space: nowrap; }
+.game-stage {
+  position: relative;
+  width: 100%;
+  height: min(62vh, 34rem);
+  border-radius: 18px;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--emerald-deep) 78%, transparent), color-mix(in srgb, var(--emerald-deep) 52%, transparent));
+  box-shadow: inset 0 0 40px rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--glass-line);
+}
+.game-stage canvas { display: block; width: 100%; height: 100%; }
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  text-align: center;
+  color: #fff;
+  background: color-mix(in srgb, var(--emerald-deep) 62%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  overflow-y: auto;
+}
+.game-overlay[hidden] { display: none; }
+.game-overlay h3 { font-size: 2.3rem; color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.3); }
+.game-overlay p { margin: 0; max-width: 22rem; }
+.game-overlay .big-score { font-family: var(--font-hand); font-weight: 700; font-size: 3.4rem; line-height: 1; }
+.game-overlay .small { font-size: 0.9rem; opacity: 0.85; }
+.game-overlay .row { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
+.game-overlay .btn { font-size: 1.4rem; padding: 0.6rem 1.4rem 0.7rem; opacity: 1; animation: none; }
+.game-overlay .btn.ghost { background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.6); box-shadow: none; color: #fff; }
+.prize-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; width: 100%; max-width: 22rem; }
+.prize-card { font-family: var(--font-hand); font-weight: 700; font-size: 1.6rem; line-height: 1.1; color: #fff; padding: 1.3rem 0.6rem; border-radius: 18px; cursor: pointer; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.65); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.5); transition: transform 0.15s ease, background 0.2s ease; }
+.prize-card:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.28); }
+.prize-card .icon { display: block; font-size: 2.4rem; margin-bottom: 0.3rem; }
+.coupon { border: 2px dashed rgba(255, 255, 255, 0.8); border-radius: 18px; padding: 1rem 1.1rem; background: rgba(255, 255, 255, 0.14); display: flex; flex-direction: column; gap: 0.5rem; align-items: center; width: 100%; max-width: 22rem; }
+.coupon .icon { font-size: 2.6rem; line-height: 1; }
+.coupon .line { font-weight: 600; font-size: 1.05rem; }

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body class="locked">
 
@@ -48,6 +48,7 @@
       <a href="#timeline">Моменты</a>
       <a href="#likes">Нравится</a>
       <a href="#music">Музыка</a>
+      <a href="#games">Игры</a>
       <a href="#photos">Фото</a>
     </nav>
 
@@ -78,6 +79,18 @@
         <div id="trackList" class="tracks"></div>
       </section>
 
+      <section id="games" class="section">
+        <h2 class="hand section-title">Игры</h2>
+        <div class="game-promo glass reveal">
+          <div class="game-promo-text">
+            <h3 class="hand" id="gamePromoTitle"></h3>
+            <p id="gamePromoText"></p>
+            <p class="game-record" id="gamePromoRecord"></p>
+          </div>
+          <button class="btn" id="gameOpen" type="button">Играть</button>
+        </div>
+      </section>
+
       <section id="photos" class="section">
         <h2 class="hand section-title">Фото и коллажи</h2>
         <div id="photoGrid" class="photo-grid"></div>
@@ -91,12 +104,29 @@
 
   <button id="musicBtn" class="music glass" type="button" hidden>♪ Включить музыку</button>
 
+  <!-- Окно игры «Поймай сердечки» (логика в game.js, тексты в data.js) -->
+  <div id="gameModal" class="game-modal" hidden role="dialog" aria-modal="true" aria-label="Поймай сердечки">
+    <div class="game-card glass">
+      <button id="gameClose" class="game-close" type="button" aria-label="Закрыть игру">×</button>
+      <div class="game-hud">
+        <span id="hudScore">Счёт: ❤ 0</span>
+        <span id="hudBest">Рекорд: ✨ 0</span>
+        <span id="hudLives">Жизни: ❤❤❤</span>
+      </div>
+      <div class="game-stage" id="gameStage">
+        <canvas id="gameCanvas"></canvas>
+        <div class="game-overlay" id="gameOverlay"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="lightbox" class="lightbox" hidden>
     <img id="lightboxImg" alt="">
     <p id="lightboxCap"></p>
   </div>
 
-  <script src="data.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="data.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+  <script src="game.js?v=6"></script>
 </body>
 </html>
